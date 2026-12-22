@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatgtt AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101014;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #292930;
+      font-size: 23px;
+      font-weight: bold;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { font-size: 36px; }
+    p { color: #aaa; }
+    .chat {
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid #444;
+      background: #202027;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      padding: 15px 20px;
+      border: 0;
+      border-radius: 14px;
+      background: #7657ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #messages {
+      width: 100%;
+      max-width: 700px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>✦ Chatgtt AI</header>
+  <main>
+    <h1>Merhaba! 👋</h1>
+    <p>Ben Chatgtt. Sana nasıl yardımcı olabilirim?</p>
+    <div id="messages"></div>
+    <div class="chat">
+      <input id="message" placeholder="Bir şey sor..." />
+      <button onclick="sendMessage()">Gönder</button>
+    </div>
+  </main>
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("message");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const messages = document.getElementById("messages");
+      const item = document.createElement("p");
+      item.textContent = "Sen: " + text;
+      messages.appendChild(item);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
