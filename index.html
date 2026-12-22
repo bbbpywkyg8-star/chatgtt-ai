@@ -4,91 +4,250 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
   <title>Chatgtt AI</title>
+  <link rel="stylesheet" href="style.css">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101014;
-      color: white;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 20% 10%, #49318a66, transparent 40%),
+        radial-gradient(ellipse at 90% 80%, #174c8066, transparent 40%),
+        linear-gradient(135deg,#090b16,#111426,#090b16);
+      background-attachment: fixed;
     }
     header {
-      padding: 20px;
-      border-bottom: 1px solid #292930;
-      font-size: 23px;
-      font-weight: bold;
+      height: 75px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff16;
+      background: #0b0d1bbd;
+      backdrop-filter: blur(15px);
+    }
+    .brand { font-size: 25px; font-weight: 800; }
+    .brand span { color: #a78bfa; }
+    .login {
+      background: #ffffff12;
+      color: white;
+      border: 1px solid #ffffff25;
+      padding: 11px 17px;
+      border-radius: 12px;
+      cursor: pointer;
     }
     main {
-      flex: 1;
+      width: min(850px, 92%);
+      margin: auto;
+      min-height: calc(100vh - 75px);
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
+      align-items: center;
       text-align: center;
+      padding: 35px 0;
     }
-    h1 { font-size: 36px; }
-    p { color: #aaa; }
+    .tag {
+      color: #c4b5fd;
+      background: #8b5cf622;
+      border: 1px solid #8b5cf655;
+      padding: 9px 15px;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(38px, 8vw, 65px);
+      margin: 25px 0 12px;
+      letter-spacing: -2px;
+      background: linear-gradient(90deg,#fff,#bba7ff,#79d9ff);
+      color: transparent;
+      background-clip: text;
+    }
+    .subtitle { color: #a6a9bd; line-height: 1.7; }
+    #messages {
+      width: 100%;
+      text-align: left;
+      margin: 25px 0;
+    }
+    .message {
+      padding: 15px 18px;
+      margin: 12px 0;
+      border: 1px solid #ffffff13;
+      border-radius: 16px;
+      background: #ffffff0c;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
     .chat {
       width: 100%;
-      max-width: 700px;
       display: flex;
       gap: 10px;
-      margin-top: 25px;
+      padding: 10px;
+      border-radius: 19px;
+      background: #171a2b;
+      border: 1px solid #ffffff20;
+      box-shadow: 0 15px 50px #0005;
     }
     input {
       flex: 1;
       min-width: 0;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid #444;
-      background: #202027;
+      padding: 15px;
+      background: transparent;
       color: white;
+      border: none;
+      outline: none;
       font-size: 16px;
     }
     button {
-      padding: 15px 20px;
-      border: 0;
-      border-radius: 14px;
-      background: #7657ff;
-      color: white;
-      font-size: 16px;
       cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      color: white;
+      background: linear-gradient(135deg,#8055ed,#5269ed);
+      font-weight: bold;
     }
-    #messages {
+    .voice {
+      margin-top: 20px;
+      background: #ffffff12;
+      border: 1px solid #ffffff25;
+      border-radius: 30px;
+      padding: 13px 22px;
+    }
+    .voice.active { background: #b83248; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      background: #000b;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: min(390px,100%);
+      background: #171a2b;
+      border: 1px solid #ffffff25;
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+    }
+    .modal-box input {
       width: 100%;
-      max-width: 700px;
-      text-align: left;
+      display: block;
+      margin: 12px 0;
+      padding: 14px;
+      background: #0d1020;
+      border: 1px solid #ffffff22;
+      border-radius: 10px;
+    }
+    .modal-box button { width: 100%; margin-top: 10px; }
+    .close {
+      background: transparent;
+      border: 1px solid #ffffff30;
+    }
+    @media(max-width:550px) {
+      .chat { flex-wrap: wrap; }
+      .chat input { flex-basis: 100%; }
+      .chat button { flex: 1; }
     }
   </style>
 </head>
 <body>
-  <header>✦ Chatgtt AI</header>
-  <main>
-    <h1>Merhaba! 👋</h1>
-    <p>Ben Chatgtt. Sana nasıl yardımcı olabilirim?</p>
-    <div id="messages"></div>
-    <div class="chat">
-      <input id="message" placeholder="Bir şey sor..." />
-      <button onclick="sendMessage()">Gönder</button>
-    </div>
-  </main>
-  <script>
-    function sendMessage() {
-      const input = document.getElementById("message");
-      const text = input.value.trim();
-      if (!text) return;
 
-      const messages = document.getElementById("messages");
-      const item = document.createElement("p");
-      item.textContent = "Sen: " + text;
-      messages.appendChild(item);
-      input.value = "";
-    }
-  </script>
+<header>
+  <div class="brand">✦ Chatgtt<span> AI</span></div>
+  <button class="login" id="loginButton">Oturum aç</button>
+</header>
+
+<main>
+  <div class="tag">✦ Yeni nesil yapay zekâ asistanı</div>
+  <h1>Merhaba, ben Chatgtt.</h1>
+  <p class="subtitle">Sorularını sor, fikirlerini geliştir, kod yaz ve keşfet.</p>
+
+  <div id="messages"></div>
+
+  <div class="chat">
+    <input id="message" placeholder="Chatgtt'ye bir şey sor..." autocomplete="off">
+    <button id="send">Gönder ↗</button>
+  </div>
+
+  <button class="voice" id="voiceButton">🎙 Sesli sohbeti başlat</button>
+  <p id="voiceStatus" class="subtitle"></p>
+</main>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h2>Chatgtt'ye hoş geldin</h2>
+    <p class="subtitle">Oturum açma özelliğini yakında bağlayacağız.</p>
+    <input type="email" placeholder="E-posta adresi" disabled>
+    <input type="password" placeholder="Şifre" disabled>
+    <button id="closeLogin">Kapat</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const loginModal = document.getElementById("loginModal");
+
+  document.getElementById("loginButton").onclick = () => {
+    loginModal.classList.add("open");
+  };
+
+  document.getElementById("closeLogin").onclick = () => {
+    loginModal.classList.remove("open");
+  };
+
+  loginModal.onclick = (event) => {
+    if (event.target === loginModal) loginModal.classList.remove("open");
+  };
+
+  const voiceButton = document.getElementById("voiceButton");
+  const voiceStatus = document.getElementById("voiceStatus");
+  let recognition;
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = "tr-TR";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      voiceButton.classList.add("active");
+      voiceButton.textContent = "🔴 Dinliyorum...";
+      voiceStatus.textContent = "Konuşabilirsin.";
+    };
+
+    recognition.onresult = (event) => {
+      document.getElementById("message").value =
+        event.results[0][0].transcript;
+    };
+
+    recognition.onend = () => {
+      voiceButton.classList.remove("active");
+      voiceButton.textContent = "🎙 Sesli sohbeti başlat";
+    };
+
+    recognition.onerror = () => {
+      voiceStatus.textContent = "Mikrofon kullanılamadı.";
+    };
+
+    voiceButton.onclick = () => recognition.start();
+  } else {
+    voiceButton.onclick = () => {
+      voiceStatus.textContent = "Bu tarayıcı ses tanımayı desteklemiyor.";
+    };
+  }
+</script>
+
 </body>
 </html>
